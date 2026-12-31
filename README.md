@@ -1,17 +1,9 @@
-# eSignly Plugin for Claude
+# eSignly Claude Plugin (v1.1.0)
 
-Prepare, track, and govern electronic signature workflows, reusable templates, API webhooks, and AI Contract Intelligence directly from Claude.
+Official Claude plugin for **eSignly** (`https://www.esignly.com`), connected to `https://acc.esignly.com/mcp` (59 MCP 2025-03-26 annotated tools across 11 languages including native Arabic and Hebrew RTL).
 
-## What This Plugin Does
-
-This plugin pairs the official remote eSignly MCP connector (`https://acc.esignly.com/mcp`) with dedicated workflow skills and slash commands for legal, sales, operations, and engineering teams. It guides Claude through read-first workspace discovery, safe confirmation before live signature sends, structured contract risk analysis across 11 supported languages (including Arabic and Hebrew RTL), and webhook/API troubleshooting.
-
-## How to Use It
-
-1. Install the plugin and connect your eSignly account under **Connectors** via OAuth 2.1 PKCE sign-in.
-2. Ask Claude to check your reusable templates, inspect signing request status, verify account entitlements, review webhook health, or preflight a contract risk check.
-3. Run `/esignly:signing-status` for a quick workspace overview, or `/esignly:review-agreement` to analyze clauses, obligations, and risks before sending a document for signature.
-
-## Data and Privacy
-
-When you connect the bundled eSignly connector and call its tools, Claude sends your authorized requests to your eSignly account at `https://acc.esignly.com/mcp` over HTTPS with per-tool OAuth 2.1 scopes. This plugin contains only Markdown instructions and connector metadata; it stores no user data locally and transmits nothing to third-party services outside your connected eSignly workspace. Review the [eSignly Privacy Policy](https://www.esignly.com/privacy-policy.html) and [MCP Guide](https://www.esignly.com/mcp-guide.html) for details.
+## Capabilities & Governance
+- **Read Tools:** Account summaries, usage balances, documents, templates, signing status/evidence, API domains, webhooks, billing overviews, and 21 CFR Part 11 validation profiles.
+- **Write, Send, Delete & Access Tools (per-tool OAuth scopes + idempotency keys):** Upload documents, prepare/send/cancel standard, bulk, in-person, and public signing requests; create/edit/copy/share/delete templates; update text/theme branding; add/delete API domains and webhooks; retry/resend webhook deliveries; pause/resume API activity; set custom signing limits; generate or rotate API keys; upsert validation profiles and request exports.
+- **External AI Model Disclosure:** When AI Contract Intelligence (`analyze_contract_intelligence`) is enabled with zero-retention provider proof, agreement analysis summaries are written by OpenAI API models on eSignly's behalf.
+- **Explicit User Approval:** Before calling any send, cancel, delete, access change, or API key generation/rotation tool—including passing `confirm_one_time_reveal=true`—Claude must present the exact action details to the user and wait for explicit approval.
