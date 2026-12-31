@@ -1,0 +1,11 @@
+{
+  "name": "esignly",
+  "displayName": "eSignly",
+  "version": "1.0.0",
+  "description": "Manage electronic signatures, reusable templates, signing status, API webhooks, and AI Contract Intelligence workflows with the eSignly MCP connector.",
+  "author": {
+    "name": "eSignly",
+    "url": "https://www.esignly.com"
+  },
+  "license": "MIT"
+}
